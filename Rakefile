@@ -30,9 +30,9 @@ use_external_library 'https://github.com/adamstark/AudioFile',
   excludes: %w[examples/ tests/]
 
 use_external_library 'https://github.com/avaneev/r8brain-free-src',
-  tag: 'version-6.2',
-  excludes: %w[DLL/ bench/ other/ pffft_double example.cpp],
-  &proc {
+  tag:         'version-6.2',
+  excludes:    %w[DLL/ bench/ other/ pffft_double example.cpp],
+  after_clone: -> {
     filter_file 'r8bconf.h' do |conf|
       <<~EOS + conf
         #ifndef R8B_PFFFT
